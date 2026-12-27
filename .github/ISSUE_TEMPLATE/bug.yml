@@ -1,0 +1,31 @@
+name: Bug report
+description: Report unexpected behavior or incorrect measurements.
+body:
+  - type: markdown
+    attributes:
+      value: This is a public issue. Remove IP addresses, network names, timestamps and other identifying details before sharing logs or screenshots.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Measurement mode
+      options:
+        - Demo
+        - Browser
+        - Ping
+        - Background recording
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: NetPulse version, operating system, browser and Node.js version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How can we reproduce the problem?
+      description: Include the steps, what you expected and what you observed.
+    validations:
+      required: true
