@@ -9,7 +9,8 @@
     "start": "node server.js",
     "check": "node checks/browser.mjs",
     "preview": "vite preview",
-    "package": "bash scripts/package.sh"
+    "package": "bash scripts/package.sh",
+    "pages": "vite build --mode pages"
   },
   "keywords": [],
   "author": "",

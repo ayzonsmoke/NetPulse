@@ -68,6 +68,8 @@ import {
 } from "./Charts.jsx";
 import "./style.css";
 
+const settingsKey =
+  import.meta.env.MODE === "pages" ? "netpulse.pages" : "netpulse";
 const pages = { Overview: LayoutDashboard, History, Reports: FileText };
 const settings = {
   mode: "Demo",
@@ -79,7 +81,7 @@ const settings = {
 };
 function readSettings() {
   try {
-    return { ...settings, ...JSON.parse(localStorage.netpulse) };
+    return { ...settings, ...JSON.parse(localStorage[settingsKey]) };
   } catch {
     return settings;
   }
@@ -114,7 +116,15 @@ function Dialog({ title, close, children, wide }) {
   );
 }
 function Logo({ id }) {
-  if (id === 3) return <img width="25" height="25" src="/opendns.ico" alt="" />;
+  if (id === 3)
+    return (
+      <img
+        width="25"
+        height="25"
+        src={import.meta.env.BASE_URL + "opendns.ico"}
+        alt=""
+      />
+    );
   if (id === 1)
     return (
       <svg width="24" viewBox="0 0 24 24" aria-hidden>
@@ -403,7 +413,7 @@ function App() {
   const save = (patch) => set((old) => ({ ...old, ...patch }));
   useEffect(() => {
     try {
-      localStorage.netpulse = JSON.stringify(cfg);
+      localStorage[settingsKey] = JSON.stringify(cfg);
     } catch {
       warn("Preferences cannot be saved.");
     }
@@ -422,6 +432,7 @@ function App() {
   }
   useEffect(() => {
     const controller = new AbortController();
+    if (import.meta.env.MODE === "pages") return;
     let timer;
     async function status() {
       try {
@@ -699,7 +710,7 @@ function App() {
       <header>
         <div className="shell nav">
           <button className="brand" onClick={() => navigate("Overview")}>
-            <img src="/pulse.svg" alt="" />
+            <img src={import.meta.env.BASE_URL + "pulse.svg"} alt="" />
             NetPulse
           </button>
           <nav>
@@ -753,7 +764,12 @@ function App() {
       </header>
       <main className="shell">
         <div className="pageHead">
-          <h1>{overview ? "Network overview" : page}</h1>
+          <div>
+            <h1>{overview ? "Network overview" : page}</h1>
+            {import.meta.env.MODE === "pages" && demo && (
+              <p className="muted">Interactive demo · Simulated data</p>
+            )}
+          </div>
           <div className="actions">
             <Dropdown
               label={

@@ -1,10 +1,14 @@
 # NetPulse
 
+**[Try the interactive demo](https://ayzonsmoke.github.io/NetPulse/)** · https://ayzonsmoke.github.io/NetPulse/
+
+The demo starts with simulated data. Local ICMP ping and background recording require the downloaded app.
+
 A network stability monitor for the moments when a fast speed test fails to explain a bad call. Compare destinations, inspect individual outages and export the readings behind a report.
 
 [Download the latest build](https://github.com/ayzonsmoke/NetPulse/releases/latest) · [Run from source](#run-from-source) · [Background recording](#leave-the-tab-closed)
 
-![NetPulse overview with simulated data](docs/dashboard.jpg)
+[![Try NetPulse with simulated data](docs/dashboard.jpg)](https://ayzonsmoke.github.io/NetPulse/)
 
 ## Run the downloaded app
 
@@ -95,6 +99,10 @@ npm run dev
 With Vite running on port 5173, run `npm run check` in another terminal. Set CHROME_PATH to a Chromium executable when required. Set BASE_URL to test another running build. The tests use controlled browser requests and a fixture ping executable. They do not assert external reachability. Build locally with `npm run build`, then `npm start`.
 
 After a successful build, run `npm run package` on a system with Bash, zip and unzip to produce the portable app in `release/`.
+
+## GitHub Pages
+
+Run `npm run pages` after frontend changes and commit the updated `docs/` files. The build uses relative URLs and preserves both screenshots, the social preview and `.nojekyll`.
 
 ## Credits
 

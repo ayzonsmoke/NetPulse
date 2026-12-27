@@ -6,7 +6,9 @@ target="NetPulse-${version}"
 mkdir -p release
 stage=$(mktemp -d "release/stage.XXXXXX")
 mkdir "$stage/$target"
-cp -R dist docs README.md THIRD_PARTY.txt package.json server.js engine.js recorder.js "$stage/$target/"
+mkdir "$stage/$target/docs"
+cp docs/dashboard.jpg docs/night.jpg "$stage/$target/docs/"
+cp -R dist README.md THIRD_PARTY.txt package.json server.js engine.js recorder.js "$stage/$target/"
 test -s "$stage/$target/dist/index.html"
 (
   cd "$stage"
