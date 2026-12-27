@@ -58,7 +58,7 @@ Use **Stop recording** to return to regular tab monitoring. Stopping the server 
 
 Select the moon in the header to switch to an illustrated night panorama. Your preference stays on this browser. Printing keeps the report on white paper.
 
-![NetPulse night theme](docs/night.jpg)
+[![NetPulse night theme](docs/night.jpg)](https://ayzonsmoke.github.io/NetPulse/)
 
 ## Where readings come from
 
