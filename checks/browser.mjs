@@ -76,11 +76,33 @@ try {
   await click("Demo mode");
   await p.getByText("Browser mode").click();
   await p.getByText("Partial reachability").waitFor();
+  // The first reading is painted before its IndexedDB transaction commits.
+  await p.waitForFunction(async () => {
+    const db = await new Promise((resolve, reject) => {
+      const request = indexedDB.open("NetPulse");
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    try {
+      return await new Promise((resolve, reject) => {
+        const count = db.transaction("Browser").objectStore("Browser").count();
+        count.onsuccess = () => resolve(count.result > 0);
+        count.onerror = () => reject(count.error);
+      });
+    } finally {
+      db.close();
+    }
+  });
   await p.reload();
   await p.getByText("Partial reachability").waitFor();
   await click("Reports");
   await p.getByText("Measurement rounds").waitFor();
-  assert.ok(+(await p.locator(".detail strong").nth(2).innerText()) >= 2);
+  await p.waitForFunction(() => {
+    const label = [...document.querySelectorAll(".report .detail")].find((el) =>
+      el.textContent.includes("Measurement rounds"),
+    );
+    return Number(label?.querySelector("strong")?.textContent) >= 2;
+  });
   await p.setViewportSize({ width: 375, height: 800 });
   await layout();
   await click("Overview");
